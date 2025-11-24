@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    /* Frame Theory Brand Variables */
+    --frame-black: #000000;
+    --frame-white: #FFFFFF;
+    --frame-yellow: #F7F815;
+    --frame-gray: #BFC4C9;
+    
+    /* Updated shadcn variables for Frame Theory theme */
+    --background: 0 0% 0%; /* Black background */
+    --foreground: 0 0% 100%; /* White text */
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 75 100% 53%; /* Neon Yellow */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 210 8% 75%; /* Cool Gray */
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 5%;
+    --muted-foreground: 210 8% 75%;
+    --accent: 75 100% 53%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 8% 75%;
+    --input: 0 0% 5%;
+    --ring: 75 100% 53%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-frame-black text-frame-white font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-frame-black;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-frame-gray rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-frame-yellow;
+  }
+}
+
+@layer components {
+  /* Yellow glow effect for interactive elements */
+  .glow-yellow {
+    transition: all 0.3s ease;
+  }
+  
+  .glow-yellow:hover {
+    color: #FF6A00;
+    text-shadow: 0 0 10px #FF6A00;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-3 text-white font-semibold border border-frame-yellow bg-frame-yellow 
+           hover:bg-white hover:text-frame-yellow transition-all duration-300 shadow-md 
+           flex items-center justify-center;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 text-white font-semibold border border-frame-yellow bg-frame-yellow/80
+           hover:bg-white hover:text-frame-yellow transition-all duration-300 shadow-md
+            flex items-center justify-center;
+  }
+
+  .btn-outline {
+    @apply px-8 py-3 text-white font-semibold border border-frame-yellow bg-transparent
+           hover:bg-frame-yellow hover:text-black transition-all duration-300 shadow-md
+           flex items-center justify-center;
+  }
+  
+  /* Section spacing */
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+  }
+  
+  /* Container max width */
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  .animate-pulse-slow {
+    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+  
+  .animate-fadeInUp {
+    animation: fadeInUp 1s ease-out;
+  }
+  
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.05);
+    }
+  }
+  
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Hide Next.js development overlays */
+body > nextjs-portal {
+  display: none;
+}
+
+#__next-build-watcher {
+  display: none !important;
+}
