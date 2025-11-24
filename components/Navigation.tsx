@@ -91,7 +91,7 @@ const Navigation = () => {
               setIsOpen(!isOpen);
               console.log('Mobile menu toggled:', !isOpen);
             }}
-            className="lg:hidden p-2 text-frame-white hover:text-frame-yellow transition-colors duration-300"
+            className="lg:hidden p-2 text-frame-black hover:text-frame-yellow transition-colors duration-300"
             aria-label="Toggle mobile menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -100,7 +100,7 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden border-t border-frame-gray/20 bg-frame-black">
+          <div className="lg:hidden border-t border-frame-gray/20 bg-frame-white">
             <div className="px-4 py-6 space-y-4">
               {navLinks.map((link) => (
                 <Link
@@ -109,7 +109,7 @@ const Navigation = () => {
                   onClick={handleLinkClick}
                   className={`block text-lg font-medium transition-colors duration-300 ${isActive(link.href)
                     ? 'text-frame-yellow'
-                    : 'text-frame-white hover:text-frame-yellow'
+                    : 'text-frame-black hover:text-frame-yellow'
                     }`}
                 >
                   {link.label}
